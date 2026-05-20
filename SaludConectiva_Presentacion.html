@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salud Conectiva</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --coral: #E8553A;
+    --coral-light: #F07A62;
+    --coral-pale: #FAD5CC;
+    --cream: #FDF6F0;
+    --sand: #F5E6D3;
+    --dark: #1A1008;
+    --mid: #6B3A2A;
+    --white: #FFFFFF;
+    --accent: #FF9A6C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAVIGATION ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 48px;
+    background: rgba(253,246,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--coral-pale);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--coral);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--mid);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--coral); }
+
+  /* ── SECTIONS ── */
+  section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 120px 48px 80px;
+    position: relative;
+  }
+
+  .container { max-width: 1200px; margin: 0 auto; width: 100%; }
+
+  /* ── HERO ── */
+  #hero {
+    background: linear-gradient(135deg, var(--coral) 0%, #C94030 40%, #E8553A 70%, var(--accent) 100%);
+    overflow: hidden;
+    padding: 80px 48px;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+    top: -200px; right: -150px;
+  }
+
+  #hero::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    bottom: -100px; left: -100px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+    border: 1px solid rgba(255,255,255,0.25);
+  }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(4rem, 9vw, 8rem);
+    font-weight: 800;
+    color: white;
+    line-height: 0.92;
+    letter-spacing: -0.04em;
+    margin-bottom: 28px;
+  }
+
+  .hero-sub {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.82);
+    font-style: italic;
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.5;
+    margin-bottom: 48px;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .stat {
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 16px;
+    padding: 20px 28px;
+    min-width: 160px;
+    backdrop-filter: blur(8px);
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: white;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.75);
+    font-weight: 400;
+    line-height: 1.35;
+  }
+
+  .stat-note {
+    font-size: 0.68rem;
+    color: rgba(255,255,255,0.5);
+    font-style: italic;
+    margin-top: 4px;
+  }
+
+  /* ── URGENCY BANNER ── */
+  .urgency-banner {
+    background: var(--dark);
+    color: white;
+    padding: 20px 48px;
+    display: flex;
+    gap: 48px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .urgency-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+  }
+
+  .urgency-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--coral);
+    flex-shrink: 0;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.3); }
+  }
+
+  /* ── PROBLEM ── */
+  #problema {
+    background: var(--cream);
+    padding-top: 100px;
+  }
+
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    color: var(--dark);
+    margin-bottom: 20px;
+  }
+
+  .section-intro {
+    font-size: 1.05rem;
+    line-height: 1.65;
+    color: #5A3520;
+    max-width: 600px;
+    margin-bottom: 48px;
+  }
+
+  .problema-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .problem-card {
+    background: white;
+    border-radius: 20px;
+    padding: 28px;
+    border: 1px solid var(--coral-pale);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .problem-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(232,85,58,0.12);
+  }
+
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--coral), var(--accent));
+  }
+
+  .problem-type {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 12px;
+  }
+
+  .problem-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--dark);
+  }
+
+  .problem-text {
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #6B5040;
+  }
+
+  .problem-consequence {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--coral-pale);
+    font-size: 0.8rem;
+    color: var(--coral);
+    font-weight: 500;
+  }
+
+  /* ── VALOR PÚBLICO ── */
+  #valor {
+    background: var(--sand);
+  }
+
+  .valor-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .valor-left {}
+
+  .quote-block {
+    background: var(--coral);
+    border-radius: 20px;
+    padding: 32px 36px;
+    margin-top: 32px;
+    position: relative;
+  }
+
+  .quote-block::before {
+    content: '"';
+    font-family: 'Syne', sans-serif;
+    font-size: 6rem;
+    color: rgba(255,255,255,0.2);
+    position: absolute;
+    top: -10px; left: 24px;
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-size: 1rem;
+    color: white;
+    line-height: 1.6;
+    font-style: italic;
+    padding-top: 20px;
+  }
+
+  .valor-right {}
+
+  .flow-steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .flow-step {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(232,85,58,0.15);
+    position: relative;
+  }
+
+  .flow-step:last-child { border-bottom: none; }
+
+  .step-badge {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--coral);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .step-badge.auto { background: var(--coral); }
+  .step-badge.human {
+    background: white;
+    border: 2px solid var(--coral);
+    color: var(--coral);
+  }
+
+  .step-content {}
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .step-desc {
+    font-size: 0.8rem;
+    color: #6B5040;
+    line-height: 1.5;
+  }
+
+  .step-tag {
+    display: inline-block;
+    font-size: 0.65rem;
+    background: var(--coral-pale);
+    color: var(--coral);
+    border-radius: 4px;
+    padding: 2px 8px;
+    margin-top: 4px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── ACTORES ── */
+  #actores {
+    background: var(--dark);
+    color: white;
+    padding-top: 100px;
+  }
+
+  #actores .section-label { color: var(--accent); }
+  #actores .section-title { color: white; }
+  #actores .section-intro { color: rgba(255,255,255,0.7); }
+
+  .actores-matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+  }
+
+  .actor-group {
+    background: rgba(255,255,255,0.05);
+    border-radius: 20px;
+    padding: 28px;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .actor-group-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .actor-group.aliados .actor-group-title { color: #6EE7B7; }
+  .actor-group.convencer .actor-group-title { color: var(--accent); }
+  .actor-group.riesgo .actor-group-title { color: #FCA5A5; }
+  .actor-group.etico .actor-group-title { color: #93C5FD; }
+
+  .actor-item {
+    margin-bottom: 16px;
+  }
+
+  .actor-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .actor-desc {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+
+  .actor-bloq {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-top: 4px;
+  }
+
+  .bloq-alta { background: rgba(252,165,165,0.15); color: #FCA5A5; }
+  .bloq-media { background: rgba(252,211,77,0.15); color: #FCD34D; }
+  .bloq-baja { background: rgba(110,231,183,0.15); color: #6EE7B7; }
+
+  /* ── FINANCIAMIENTO ── */
+  #financiamiento {
+    background: var(--cream);
+  }
+
+  .budget-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+    margin-top: 12px;
+  }
+
+  .budget-block {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    border: 1px solid var(--coral-pale);
+  }
+
+  .budget-label {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 8px;
+  }
+
+  .budget-total {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: var(--dark);
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .budget-note {
+    font-size: 0.8rem;
+    color: #8B6550;
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+
+  .budget-items { display: flex; flex-direction: column; gap: 12px; }
+
+  .budget-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--sand);
+    border-radius: 10px;
+    font-size: 0.85rem;
+  }
+
+  .budget-item-name { color: var(--dark); font-weight: 500; }
+  .budget-item-val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--coral);
+  }
+
+  .stack-block {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 12px;
+  }
+
+  .stack-item {
+    border-radius: 16px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .stack-item.grant {
+    background: linear-gradient(135deg, var(--coral), var(--coral-light));
+    color: white;
+  }
+
+  .stack-item.gov {
+    background: var(--sand);
+    border: 1px solid var(--coral-pale);
+  }
+
+  .stack-item.capital {
+    background: var(--dark);
+    color: white;
+  }
+
+  .stack-pct {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1;
+    min-width: 70px;
+  }
+
+  .stack-info {}
+  .stack-title { font-weight: 700; font-size: 0.9rem; margin-bottom: 2px; }
+  .stack-detail { font-size: 0.78rem; opacity: 0.75; }
+
+  .timeline-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .timeline-cell {
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+  }
+
+  .timeline-cell.t1 { background: var(--coral); color: white; }
+  .timeline-cell.t2 { background: var(--coral-pale); }
+  .timeline-cell.t3 { background: var(--sand); border: 1px dashed var(--coral); }
+
+  .t-period {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .t-name { font-size: 0.72rem; opacity: 0.7; margin-bottom: 12px; }
+
+  .t-items { font-size: 0.78rem; line-height: 1.7; }
+
+  .t-desembolso {
+    margin-top: 10px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-family: 'Syne', sans-serif;
+  }
+
+  /* ── READINESS ── */
+  #readiness {
+    background: var(--sand);
+  }
+
+  .readiness-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 24px;
+  }
+
+  .readiness-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .readiness-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: white;
+    border-radius: 12px;
+    padding: 14px 18px;
+    border: 1px solid var(--coral-pale);
+  }
+
+  .r-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .r-dot.green { background: #22C55E; }
+  .r-dot.yellow { background: #EAB308; }
+  .r-dot.red { background: #EF4444; }
+
+  .r-label { font-weight: 600; font-size: 0.88rem; }
+  .r-note { font-size: 0.75rem; color: #8B6550; margin-left: auto; font-style: italic; }
+
+  .gates-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .gate-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: white;
+    border-radius: 12px;
+    padding: 14px 18px;
+    border-left: 3px solid var(--coral);
+    box-shadow: 0 2px 8px rgba(232,85,58,0.06);
+  }
+
+  .gate-text { font-size: 0.88rem; font-weight: 500; }
+  .gate-month {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--coral);
+    background: var(--coral-pale);
+    padding: 4px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  /* ── ÉTICA ── */
+  #etica {
+    background: white;
+  }
+
+  .etica-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+    margin-top: 24px;
+  }
+
+  .etica-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 28px;
+    position: relative;
+    border: 1px solid var(--coral-pale);
+  }
+
+  .etica-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--coral-pale);
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .etica-risk {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+
+  .etica-desc {
+    font-size: 0.82rem;
+    color: #6B5040;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .etica-salvaguarda {
+    background: var(--coral);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.78rem;
+    color: white;
+    line-height: 1.5;
+  }
+
+  .etica-salvaguarda strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    opacity: 0.8;
+  }
+
+  /* ── CTA ── */
+  #cta {
+    background: linear-gradient(135deg, #1A1008 0%, #3D1A10 60%, #1A1008 100%);
+    color: white;
+    text-align: center;
+    min-height: 70vh;
+  }
+
+  #cta .section-label { color: var(--accent); }
+
+  .cta-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.05;
+    color: white;
+    margin-bottom: 24px;
+  }
+
+  .cta-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 600px;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+  }
+
+  .cta-steps {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+
+  .cta-step {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 20px 24px;
+    text-align: left;
+    min-width: 220px;
+  }
+
+  .cta-step-num {
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .cta-step-text {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .cta-pitch {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    background: var(--coral);
+    display: inline-block;
+    padding: 16px 40px;
+    border-radius: 100px;
+  }
+
+  .names {
+    margin-top: 60px;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section { padding: 100px 24px 60px; }
+
+    .problema-grid,
+    .actores-matrix,
+    .budget-layout,
+    .readiness-grid,
+    .etica-grid,
+    .valor-layout { grid-template-columns: 1fr; gap: 20px; }
+
+    .timeline-row { grid-template-columns: 1fr; }
+    .hero-stats { gap: 16px; }
+    .stat { min-width: 140px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Salud Conectiva</div>
+  <ul class="nav-links">
+    <li><a href="#problema">Problema</a></li>
+    <li><a href="#valor">Solución</a></li>
+    <li><a href="#actores">Actores</a></li>
+    <li><a href="#financiamiento">Financiamiento</a></li>
+    <li><a href="#readiness">Readiness</a></li>
+    <li><a href="#etica">Ética</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-tag">Liderazgo Público · Gpo 570 · ZMG, Jalisco</div>
+    <h1 class="hero-title">Salud<br>Conectiva</h1>
+    <p class="hero-sub">Infraestructura digital para ordenar la demanda en salud pública y conectar a las personas con la atención que realmente necesitan.</p>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">32%</div>
+        <div class="stat-label">de jaliscienses sin acceso a salud</div>
+        <div class="stat-note">↑ desde 19% en 2018</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">0.54</div>
+        <div class="stat-label">médicos por cada 100k habitantes</div>
+        <div class="stat-note">vs. 1.21 en CDMX</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">$1,779</div>
+        <div class="stat-label">gasto de bolsillo promedio/hogar</div>
+        <div class="stat-note">MXN/mes · Jalisco 2022</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- URGENCY BANNER -->
+<div class="urgency-banner">
+  <div class="urgency-item"><div class="urgency-dot"></div><span>Jalisco digitalizó agendamiento en 2024 → ventana de integración abierta hoy</span></div>
+  <div class="urgency-item"><div class="urgency-dot"></div><span>Cada mes sin filtro de triage = +$140k MXN en urgencias evitables</span></div>
+  <div class="urgency-item"><div class="urgency-dot"></div><span>SECIHTI abrió convocatoria de salud digital Q1 2026 — cierre próximo</span></div>
+</div>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <div class="container">
+    <p class="section-label fade-in">01 · El Problema</p>
+    <h2 class="section-title fade-in">No es un problema<br>de cobertura.<br>Es de acceso efectivo.</h2>
+    <p class="section-intro fade-in">La infraestructura existe. El problema es que las personas no saben a qué servicio acudir cuando se enferman, y el sistema no tiene respuesta para ese momento de desorientación.</p>
+    <div class="problema-grid">
+      <div class="problem-card fade-in">
+        <div class="problem-type">Cuello de botella · Capacidad</div>
+        <div class="problem-title">Escasez crítica de médicos</div>
+        <div class="problem-text">Jalisco tiene 13.2 hospitales públicos de primer nivel por cada 100k habitantes, pero solo 0.54 médicos disponibles —menos de la mitad que CDMX. La infraestructura existe, el personal no alcanza.</div>
+        <div class="problem-consequence">→ Sobresaturación y tiempos de espera de 4–8 horas</div>
+      </div>
+      <div class="problem-card fade-in">
+        <div class="problem-type">Cuello de botella · Fragmentación</div>
+        <div class="problem-title">Sistema sin coordinación</div>
+        <div class="problem-text">IMSS, ISSSTE y Secretaría de Salud operan con reglas, presupuestos y sistemas de información distintos. Los pacientes navegan varios sistemas o cambian de institución para recibir atención.</div>
+        <div class="problem-consequence">→ El 16.2% de la ZMG recurre a consultorios de farmacia</div>
+      </div>
+      <div class="problem-card fade-in">
+        <div class="problem-type">Cuello de botella · Gasto de bolsillo</div>
+        <div class="problem-title">Costo que recae en las familias</div>
+        <div class="problem-text">Ante la saturación y el desabasto, las familias terminan pagando por su cuenta. El promedio en Jalisco supera el promedio nacional, afectando más a los hogares con menores ingresos.</div>
+        <div class="problem-consequence">→ El sistema público es parcialmente financiado por sus usuarios</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALOR PÚBLICO -->
+<section id="valor">
+  <div class="container">
+    <div class="valor-layout">
+      <div class="valor-left fade-in">
+        <p class="section-label">02 · La Solución</p>
+        <h2 class="section-title">Un filtro inteligente antes de la decisión equivocada</h2>
+        <p class="section-intro">Salud Conectiva no es una app de citas. Es infraestructura digital que resuelve el momento de desorientación: "Tengo síntomas. No sé si es grave. No sé si esperar o ir."</p>
+        <div class="quote-block">
+          <p class="quote-text">La mayoría de plataformas conectan médicos con pacientes que ya saben lo que necesitan. Salud Conectiva trabaja en el paso anterior: el momento en que el paciente no sabe qué necesita.</p>
+        </div>
+        <br>
+        <p style="font-size:0.85rem; color:#8B6550; line-height:1.6; margin-top:16px;"><strong>Canales de acceso:</strong> App web + WhatsApp bot + línea telefónica + módulos físicos comunitarios. Sin registro obligatorio en la primera consulta.</p>
+      </div>
+      <div class="valor-right fade-in">
+        <p class="section-label">Flujo del usuario</p>
+        <div class="flow-steps">
+          <div class="flow-step">
+            <div class="step-badge auto">1</div>
+            <div class="step-content">
+              <div class="step-title">Ingreso y síntomas</div>
+              <div class="step-desc">Usuario responde cuestionario estructurado (20–30 preguntas) sobre síntomas, duración e historial básico vía web o WhatsApp.</div>
+              <span class="step-tag">Automatizado</span>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-badge auto">2</div>
+            <div class="step-content">
+              <div class="step-title">Triage algorítmico</div>
+              <div class="step-desc">El sistema clasifica: urgencia real → derivación inmediata. No urgente → flujo de canalización.</div>
+              <span class="step-tag">Automatizado</span>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-badge auto">3</div>
+            <div class="step-content">
+              <div class="step-title">Canalización primaria</div>
+              <div class="step-desc">Sugiere el primer servicio público disponible. Muestra disponibilidad de cita y agenda. Siempre prioriza oferta pública.</div>
+              <span class="step-tag">Automatizado</span>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-badge human">4</div>
+            <div class="step-content">
+              <div class="step-title">Revisión médica (casos ambiguos)</div>
+              <div class="step-desc">Médico supervisor valida la canalización por telemedicina. No es diagnóstico: es validación de ruta.</div>
+              <span class="step-tag" style="background:#fef3c7;color:#92400e;">Humano</span>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-badge auto">5</div>
+            <div class="step-content">
+              <div class="step-title">Opción privada (si aplica)</div>
+              <div class="step-desc">Solo si hay saturación pública o el usuario prefiere privado. El sistema siempre ofrece público primero.</div>
+              <span class="step-tag">Automatizado</span>
+            </div>
+          </div>
+          <div class="flow-step">
+            <div class="step-badge auto">6</div>
+            <div class="step-content">
+              <div class="step-title">Confirmación y expediente</div>
+              <div class="step-desc">Cita agendada. Datos en expediente digital. Recordatorio automático y seguimiento post-consulta.</div>
+              <span class="step-tag">Automatizado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTORES -->
+<section id="actores">
+  <div class="container">
+    <p class="section-label fade-in">03 · Mapa de Actores</p>
+    <h2 class="section-title fade-in">Quién puede impulsarlo<br>y quién puede bloquearlo</h2>
+    <p class="section-intro fade-in">El proyecto no opera en el vacío. Navegar el ecosistema institucional es tan crítico como el producto mismo.</p>
+    <div class="actores-matrix fade-in">
+      <div class="actor-group aliados">
+        <div class="actor-group-title">✓ Aliados prioritarios · Alta influencia, a favor</div>
+        <div class="actor-item">
+          <div class="actor-name">Secretaría de Salud / CENETEC</div>
+          <div class="actor-desc">Validación técnica y regulatoria. Sin su aval, el proyecto no escala más allá de un piloto aislado.</div>
+          <span class="actor-bloq bloq-alta">Capacidad de bloqueo: Alta</span>
+        </div>
+        <div class="actor-item">
+          <div class="actor-name">ITESM Guadalajara</div>
+          <div class="actor-desc">Legitimidad académica, talento e investigación. Co-desarrolla el árbol de decisión clínico. Alianza con TecSalud para evaluación independiente.</div>
+          <span class="actor-bloq bloq-baja">Capacidad de bloqueo: Media-Baja</span>
+        </div>
+        <div class="actor-item">
+          <div class="actor-name">Cruz Roja / ONGs locales</div>
+          <div class="actor-desc">Legitimidad territorial y acceso comunitario. Facilitan la adopción con población vulnerable.</div>
+          <span class="actor-bloq bloq-baja">Capacidad de bloqueo: Media-Baja</span>
+        </div>
+      </div>
+      <div class="actor-group riesgo">
+        <div class="actor-group-title">⚠ Riesgo de oposición pasiva</div>
+        <div class="actor-item">
+          <div class="actor-name">IMSS / ISSSTE / Sistemas Estatales</div>
+          <div class="actor-desc">Controlan los espacios, personal y flujos de atención donde Salud Conectiva operaría. Sin su aprobación, no se puede acceder a pacientes ni integrar el piloto en procesos clínicos.</div>
+          <span class="actor-bloq bloq-alta">Capacidad de bloqueo: Alta</span>
+        </div>
+        <div class="actor-item" style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(252,165,165,0.2)">
+          <div class="actor-name" style="color:rgba(255,255,255,0.5);font-size:0.8rem;">Estrategia de mitigación</div>
+          <div class="actor-desc">El piloto arranca deliberadamente con SS Jalisco y el Hospitalito de Zapopan —instituciones con menos rigidez. Al IMSS se llega con datos, no con propuestas especulativas.</div>
+        </div>
+      </div>
+      <div class="actor-group convencer">
+        <div class="actor-group-title">→ Actores a convencer · Influencia alta, neutral</div>
+        <div class="actor-item">
+          <div class="actor-name">IBM Research / Watson Health Latam</div>
+          <div class="actor-desc">Conocimiento tecnológico y prestigio. Su participación depende de viabilidad técnica clara.</div>
+          <span class="actor-bloq bloq-media">Capacidad de bloqueo: Media</span>
+        </div>
+        <div class="actor-item">
+          <div class="actor-name">Telmex / Fundación Slim / AT&T</div>
+          <div class="actor-desc">Infraestructura de telecomunicaciones clave para zonas de baja conectividad. Su participación depende de incentivos de impacto social.</div>
+          <span class="actor-bloq bloq-media">Capacidad de bloqueo: Media</span>
+        </div>
+      </div>
+      <div class="actor-group etico">
+        <div class="actor-group-title">◈ Regla ética fundamental</div>
+        <div class="actor-item">
+          <div class="actor-name" style="color:white">El algoritmo no puede ser influido por quién paga</div>
+          <div class="actor-desc">La lógica de recomendación médica y la comercial están en capas de código separadas, revisadas por un comité médico independiente. Un médico que paga suscripción no aparece "primero" por eso.</div>
+        </div>
+        <div class="actor-item" style="margin-top:12px">
+          <div class="actor-name" style="color:white">Datos de salud = máxima protección</div>
+          <div class="actor-desc">Cumplimiento LFPDPPP, consentimiento explícito, cifrado end-to-end, auditoría anual. No se venden datos a laboratorios ni aseguradoras bajo ningún esquema.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINANCIAMIENTO -->
+<section id="financiamiento">
+  <div class="container">
+    <p class="section-label fade-in">04 · Financiamiento</p>
+    <h2 class="section-title fade-in">$1.3M MXN · Stack híbrido<br>diseñado para este momento</h2>
+    <p class="section-intro fade-in">No deuda —no hay flujos para repagar. No venture capital —salud pública no retorna en 2 años. El mix correcto es grant + contraparte gubernamental.</p>
+    <div class="budget-layout">
+      <div class="fade-in">
+        <div class="budget-block">
+          <div class="budget-label">CAPEX · Inversión única</div>
+          <div class="budget-total">$560,000</div>
+          <div class="budget-note">No recurrente</div>
+          <div class="budget-items">
+            <div class="budget-item"><span class="budget-item-name">Desarrollo MVP (plataforma + WhatsApp)</span><span class="budget-item-val">$330k</span></div>
+            <div class="budget-item"><span class="budget-item-name">Validación clínica y protocolo médico</span><span class="budget-item-val">$120k</span></div>
+            <div class="budget-item"><span class="budget-item-name">Asesoría legal / Compliance COFEPRIS</span><span class="budget-item-val">$50k</span></div>
+            <div class="budget-item"><span class="budget-item-name">UX/UI + hardware módulos comunitarios</span><span class="budget-item-val">$60k</span></div>
+          </div>
+        </div>
+        <div class="budget-block" style="margin-top:16px">
+          <div class="budget-label">OPEX · Operación 6–12 meses</div>
+          <div class="budget-total">$739,000</div>
+          <div class="budget-note">Costos operativos</div>
+          <div class="budget-items">
+            <div class="budget-item"><span class="budget-item-name">Equipo (data scientist + dev + médico PT)</span><span class="budget-item-val">$540k</span></div>
+            <div class="budget-item"><span class="budget-item-name">Cloud + herramientas + atención usuarios</span><span class="budget-item-val">$124k</span></div>
+            <div class="budget-item"><span class="budget-item-name">Difusión, capacitación e imprevistos</span><span class="budget-item-val">$75k</span></div>
+          </div>
+        </div>
+        <div style="background:var(--coral);border-radius:14px;padding:16px 24px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="color:white;font-size:0.9rem;font-weight:500;">TOTAL REQUERIDO</span>
+          <span style="font-family:'Syne',sans-serif;font-size:1.6rem;font-weight:800;color:white;">$1,300,000 MXN</span>
+        </div>
+      </div>
+      <div class="fade-in">
+        <p class="section-label">Stack de financiamiento</p>
+        <div class="stack-block">
+          <div class="stack-item grant">
+            <div class="stack-pct">65%</div>
+            <div class="stack-info">
+              <div class="stack-title">Grant · SECIHTI + Reto Zapopan</div>
+              <div class="stack-detail">$850,000 · Financia CAPEX y operación del MVP. Riesgo bajo para el financiador —retorno es validación de política pública.</div>
+            </div>
+          </div>
+          <div class="stack-item gov">
+            <div class="stack-pct" style="color:var(--coral)">31%</div>
+            <div class="stack-info">
+              <div class="stack-title">Contraparte · Hospitalito de Zapopan</div>
+              <div class="stack-detail">$400,000 · Co-inversión institucional. No paga hasta que el piloto muestra resultados. Riesgo: muy bajo.</div>
+            </div>
+          </div>
+          <div class="stack-item capital">
+            <div class="stack-pct">4%</div>
+            <div class="stack-info">
+              <div class="stack-title">Capital propio · Equipo fundadoras</div>
+              <div class="stack-detail">$50,000 · Primera pérdida. Señal de compromiso que reduce percepción de riesgo. Skin in the game.</div>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-row" style="margin-top:24px">
+          <div class="timeline-cell t1">
+            <div class="t-period">Mes 1–3</div>
+            <div class="t-name">Arranque</div>
+            <div class="t-items">Desarrollo MVP<br>Setup legal<br>Validación clínica</div>
+            <div class="t-desembolso" style="color:rgba(255,255,255,0.9)">Desembolso $700k</div>
+          </div>
+          <div class="timeline-cell t2">
+            <div class="t-period" style="color:var(--coral)">Mes 4–6</div>
+            <div class="t-name" style="color:#6B5040">Piloto</div>
+            <div class="t-items" style="color:#4A2010">500 usuarios<br>Canalización activa<br>Evaluación TecSalud</div>
+            <div class="t-desembolso" style="color:var(--coral)">Desembolso $400k</div>
+          </div>
+          <div class="timeline-cell t3">
+            <div class="t-period" style="color:var(--coral)">Mes 7–12</div>
+            <div class="t-name" style="color:#6B5040">Validación</div>
+            <div class="t-items" style="color:#4A2010">Convenio Hospitalito<br>Marketplace médicos<br>Evidencia escalamiento</div>
+            <div class="t-desembolso" style="color:var(--coral)">Ingresos propios</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- READINESS -->
+<section id="readiness">
+  <div class="container">
+    <p class="section-label fade-in">05 · Readiness</p>
+    <h2 class="section-title fade-in">Dónde estamos<br>y qué falta</h2>
+    <div class="readiness-grid fade-in">
+      <div>
+        <p style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);margin-bottom:16px;">Nivel de preparación actual</p>
+        <div class="readiness-list">
+          <div class="readiness-item"><div class="r-dot green"></div><div class="r-label">Problema delimitado</div><div class="r-note">Datos duros de Jalisco</div></div>
+          <div class="readiness-item"><div class="r-dot green"></div><div class="r-label">Diseño de solución</div><div class="r-note">Flujo completo del usuario</div></div>
+          <div class="readiness-item"><div class="r-dot green"></div><div class="r-label">Presupuesto documentado</div><div class="r-note">12 meses, escenarios base y estrés</div></div>
+          <div class="readiness-item"><div class="r-dot yellow"></div><div class="r-label">Aliados identificados</div><div class="r-note">Falta carta de intención firmada</div></div>
+          <div class="readiness-item"><div class="r-dot yellow"></div><div class="r-label">Equipo de ejecución</div><div class="r-note">Falta perfil técnico senior</div></div>
+          <div class="readiness-item"><div class="r-dot red"></div><div class="r-label">Cumplimiento legal</div><div class="r-note">COFEPRIS y NOM-004 → acción mes 1</div></div>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);margin-bottom:16px;">Gates para siguiente desembolso</p>
+        <div class="gates-list">
+          <div class="gate-item"><span class="gate-text">MVP funcional en WhatsApp</span><span class="gate-month">Mes 3</span></div>
+          <div class="gate-item"><span class="gate-text">300–500 usuarios activos documentados</span><span class="gate-month">Mes 5–6</span></div>
+          <div class="gate-item"><span class="gate-text">Evaluación externa independiente (TecSalud)</span><span class="gate-month">Mes 6–7</span></div>
+          <div class="gate-item"><span class="gate-text">Convenio firmado Hospitalito Zapopan</span><span class="gate-month">Mes 7–8</span></div>
+          <div class="gate-item"><span class="gate-text">Modelo financiero validado por financiador</span><span class="gate-month">Mes 6–8</span></div>
+        </div>
+        <div style="background:var(--coral);border-radius:16px;padding:20px 24px;margin-top:20px;color:white;">
+          <p style="font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;opacity:0.8;margin-bottom:10px;">Con este financiamiento logramos:</p>
+          <div style="display:flex;flex-direction:column;gap:6px;font-size:0.88rem;">
+            <span>✓ Plataforma operativa en 90 días</span>
+            <span>✓ 500 usuarios piloto validados</span>
+            <span>✓ Convenio institucional para escalar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ÉTICA -->
+<section id="etica">
+  <div class="container">
+    <p class="section-label fade-in">06 · Dimensión Ética y Democrática</p>
+    <h2 class="section-title fade-in">Los riesgos que<br>no queremos ignorar</h2>
+    <p class="section-intro fade-in">Mejorar el acceso a la salud con tecnología trae responsabilidades específicas que tienen que estar resueltas por diseño, no por voluntad.</p>
+    <div class="etica-grid">
+      <div class="etica-card fade-in">
+        <div class="etica-num">01</div>
+        <div class="etica-risk">Exclusión de poblaciones vulnerables</div>
+        <div class="etica-desc">Mejorar el acceso digital podría beneficiar más a quienes ya tienen conectividad, excluyendo zonas periféricas como Tonalá y municipios con rezago.</div>
+        <div class="etica-salvaguarda">
+          <strong>Salvaguarda</strong>
+          Estrategias híbridas: difusión digital + presencial en centros de salud. Canal telefónico como alternativa. Módulos físicos comunitarios.
+        </div>
+      </div>
+      <div class="etica-card fade-in">
+        <div class="etica-num">02</div>
+        <div class="etica-risk">Uso indebido de datos de salud</div>
+        <div class="etica-desc">Riesgo de que instituciones públicas usen datos de Salud Conectiva para fines distintos al proyecto, comprometiendo la privacidad y la confianza.</div>
+        <div class="etica-salvaguarda">
+          <strong>Salvaguarda</strong>
+          Protocolo de gobernanza: datos anonimizados en origen, acceso restringido, solo datos agregados publicados. Cualquier uso adicional requiere autorización.
+        </div>
+      </div>
+      <div class="etica-card fade-in">
+        <div class="etica-num">03</div>
+        <div class="etica-risk">Uso político del proyecto</div>
+        <div class="etica-desc">Si el piloto demuestra resultados, existe riesgo de apropiación política por autoridades locales para fines de promoción o clientelismo.</div>
+        <div class="etica-salvaguarda">
+          <strong>Salvaguarda</strong>
+          Supervisión independiente con Jalisco Cómo Vamos. Reportes periódicos públicos. Evaluación externa (TecSalud) en mes 6.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container" style="text-align:center">
+    <p class="section-label fade-in">07 · Próximos Pasos</p>
+    <h2 class="cta-title fade-in">El momento de actuar<br>es ahora.</h2>
+    <p class="cta-sub fade-in">Jalisco tiene la ventana técnica, la convocatoria de financiamiento y el problema sin resolver. Salud Conectiva tiene el diseño, el presupuesto y la honestidad de poner las condiciones sobre la mesa.</p>
+    <div class="cta-steps fade-in">
+      <div class="cta-step">
+        <div class="cta-step-num">Acción 1 · Mes 1</div>
+        <div class="cta-step-text">Firma carta de intención con Reto Zapopan + inicio trámite COFEPRIS</div>
+      </div>
+      <div class="cta-step">
+        <div class="cta-step-num">Acción 2 · Mes 1–2</div>
+        <div class="cta-step-text">3 reuniones con actores priorizados. Documentar requisitos éticos y funcionales del MVP</div>
+      </div>
+      <div class="cta-step">
+        <div class="cta-step-num">Acción 3 · Mes 3</div>
+        <div class="cta-step-text">Prueba cerrada del MVP con grupo piloto. Reporte de usabilidad e incidencias</div>
+      </div>
+    </div>
+    <div class="cta-pitch fade-in">
+      Salud Conectiva · Plataforma operativa en 90 días
+    </div>
+    <p class="names fade-in">Ximena Alvarez Hanon A01647673 · María Julieta Lomelí Lugo A01067841<br>Liderazgo Público · Gpo 570</p>
+  </div>
+</section>
+
+<script>
+  // Intersection Observer for fade-in
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (entry.target.dataset.delay || 0));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach((el, i) => {
+    el.dataset.delay = i % 4;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
